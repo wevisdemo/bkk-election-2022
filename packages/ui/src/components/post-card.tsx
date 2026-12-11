@@ -4,7 +4,7 @@ import { noShadowDOM } from 'component-register';
 import DOMPurify from 'dompurify';
 export interface PostCardProps {
   title: string;
-  image: string;
+  image: string | null;
   date: string;
   link: string;
   loading: boolean;
@@ -43,11 +43,18 @@ const PostCard: Component<PostCardProps> = ({
         href={link}
         target="_blank"
       >
-        <img
-          src={image}
-          alt={title}
-          class="ui-border-2 ui-border-transparent group-hover:ui-border-black"
-        />
+        <Show
+          when={image}
+          fallback={
+            <div class="ui-aspect-[40/21] ui-bg-black/10 ui-border-2 ui-border-transparent group-hover:ui-border-black" />
+          }
+        >
+          <img
+            src={image}
+            alt={title}
+            class="ui-border-2 ui-border-transparent group-hover:ui-border-black"
+          />
+        </Show>
         <p
           class="typo-news-headline group-hover:ui-underline"
           innerHTML={DOMPurify.sanitize(title)}

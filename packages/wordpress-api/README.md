@@ -1,6 +1,6 @@
 # WordPress API Package
 
-Provide function to get posts from [The Standard](https://thestandard.co) and [Wevis](https://wevis.info) Wordpress
+Provide function to get posts from [The Standard](https://thestandard.co) WordPress and the [Wevis](https://wevis.info) posts API (`https://wevis.info/api/posts/`)
 
 ## Setup
 
@@ -29,21 +29,25 @@ const weVisPosts = await fetchWeVisElectionPosts();
 `fetchTheStandardElectionPosts` and `fetchWeVisElectionPosts` functions receive optional options object which can specify
 
 - `limit` amount of latest posts
-- `tag` additional tag to filter posts
+- `tag` additional tag to filter posts (The Standard only)
 
 The function return `Promise<Post[]>`
 
 ```ts
 export interface Post {
-  id: number;
+  id: number | string;
   title: string;
-  image: string;
+  image: string | null;
   date: string;
   link: string;
 }
 
-export async function fetch{TheStandard/WeVis}ElectionPosts({
+export async function fetchTheStandardElectionPosts({
   limit = 6,
   tag = '',
 } = {}): Promise<Post[]>;
+
+export async function fetchWeVisElectionPosts({ limit = 6 } = {}): Promise<
+  Post[]
+>;
 ```

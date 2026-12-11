@@ -5,9 +5,9 @@ import type {
 } from 'wp-types';
 
 export interface Post {
-  id: number;
+  id: number | string;
   title: string;
-  image: string;
+  image: string | null;
   date: string;
   link: string;
 }
