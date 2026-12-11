@@ -9,7 +9,6 @@ Monorepo for Bangkok Election 2022 projects managed by [Turborepo](https://turbo
 | Name       | URL                                        | `process.env.BUILD_ENV` |
 | ---------- | ------------------------------------------ | ----------------------- |
 | Production | https://bkkelection2022.wevis.info         | `PRODUCTION`            |
-| Staging    | https://staging.bkkelection2022.wevis.info | `STAGING`               |
 | Local      | http://localhost:3000                      | -                       |
 
 ## 🍱 Project structure
@@ -90,5 +89,4 @@ Each project will be built and combined in root `/build` folder
   - Pull rebase `git pull --rebase` often. Before you start coding and pushing.
   - Continuous integration: try not to leave your code without pushing overnight.
   - Use **feature flag** (with `process.env.BUILD_ENV` or other environment variable) to prevent unfinished feature to be deployed to the production.
-- Each time the code is pushed to main branch, Github Action will build and deploy to the staging environment.
 - Deploy to production is now done manually. Pipeline implementation is in the plan.
